@@ -156,6 +156,7 @@ body.beginner-mode.workspace-open #quickStart h2{font-size:15px}
 }
 
 </style>
+<link rel="stylesheet" href="./website-studio/website-studio.css">
 </head>
 <body>
 <header><div><div class="brand">LAST <span>CROWN</span> STUDIO</div><div class="tag">STORY-TO-SCREEN WORKSPACE</div></div><div class="tag">FOUNDATION BUILD · v0.1</div></header>
@@ -171,9 +172,29 @@ body.beginner-mode.workspace-open #quickStart h2{font-size:15px}
 <button type="button" class="home-tile" data-open-workspace="audioStudio" data-focus-element="voiceProfileTitle"><span class="home-icon">🎙</span><strong>4. Voices & sounds</strong><small>Record dialogue, narration and sound effects.</small></button>
 <button type="button" class="home-tile" data-open-workspace="movieTheatre"><span class="home-icon">▶</span><strong>5. Watch my movie</strong><small>Preview and organise your finished clips.</small></button>
 </div>
+<button type="button" class="home-tile" data-open-workspace="websiteExperienceStudio"><span class="home-icon">✦</span><strong>Website Experience Studio</strong><small>Create, edit and export responsive websites with local drafting.</small></button>
 <div class="actions"><button type="button" id="returnHome" class="secondary" hidden>← Studio home</button><button type="button" id="advancedModeToggle" class="secondary">Open all production tools</button></div>
 </section>
 <section class="panel" aria-label="No-credit commitment"><h2>NO-CREDIT WORKFLOW</h2><p class="muted">This studio's built-in tools work locally in your browser. No AI credits, subscriptions or generation API keys are required. Prompt builders organise your production instructions; they do not generate images or video. Media creation and editing will prioritise offline, free software.</p></section>
+<section class="panel wide" id="websiteExperienceStudio">
+<h2>Website Experience Studio</h2>
+<p class="muted">Create an editable website draft from a description, arrange sections, preview the result and export a standalone HTML file. This foundation works locally and does not depend on a remote AI service.</p>
+<div class="field"><label for="webPrompt">Describe the website you want</label><textarea id="webPrompt" placeholder="Example: A modern website for a Malawian photography business, with services, portfolio and contact section."></textarea></div>
+<div class="actions"><button type="button" id="webGenerate">Generate website draft</button><button type="button" class="secondary" id="webNew">New project</button></div>
+<div class="web-layout"><div class="web-tools">
+<div class="field"><label for="webProjectName">Website name</label><input id="webProjectName" maxlength="100"></div>
+<div class="field"><label for="webDescription">Description / site summary</label><textarea id="webDescription"></textarea></div>
+<div class="field"><label for="webTheme">Accent theme</label><select id="webTheme"><option value="gold">LAST-CROWN gold</option><option value="blue">Blue</option><option value="green">Green</option></select></div>
+<div class="actions"><button type="button" id="webSave">Save website project</button><select id="webProjectSelect" aria-label="Saved website projects"><option value="">Choose a saved website</option></select></div>
+<div class="actions"><label class="secondary" style="padding:10px 12px;border-radius:9px;cursor:pointer">Import project JSON<input id="webImportProject" type="file" accept="application/json" hidden></label><button type="button" class="secondary" id="webExportProject">Export project backup</button></div>
+<h3>Page sections <small id="webBlockCount" class="muted"></small></h3>
+<div class="actions"><button type="button" class="secondary" id="webAddHero">+ Hero</button><button type="button" class="secondary" id="webAddSection">+ Content</button><button type="button" class="secondary" id="webAddContact">+ Contact</button></div>
+<div id="webBlockList"></div>
+<div class="actions"><button type="button" id="webExportHtml">Export standalone HTML</button><button type="button" class="secondary" id="webShowCode">Show generated code</button><button type="button" class="secondary" id="webFullPreview">Open preview</button></div>
+<div id="webCodePanel" hidden><div class="actions"><button type="button" class="secondary" id="webCopyCode">Copy HTML</button></div><textarea id="webCode" rows="12" readonly aria-label="Generated HTML source"></textarea></div>
+<p id="webStudioStatus" class="web-status" role="status" aria-live="polite">Website projects are stored separately from film projects.</p>
+</div><div class="web-preview"><div class="web-preview-head"><span>LIVE WEBSITE PREVIEW</span><span>Responsive canvas</span></div><iframe id="webPreviewFrame" title="Website preview" sandbox="allow-scripts allow-forms" loading="lazy"></iframe></div></div>
+</section>
 <div class="grid">
 <section class="panel focusable-workspace" id="createProjectPanel"><h2>Create a movie</h2><p class="muted">Start with just a title and a short description. You can change the other settings later.</p>
 <form id="projectForm">
@@ -1055,4 +1076,5 @@ $('vpProjectFile').onchange=async e=>{const f=e.target.files[0];if(f)try{await r
 addActor();addActor();refresh();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
 });})();
 </script>
+<script src="./website-studio/website-studio.js" defer></script>
 </body></html>
