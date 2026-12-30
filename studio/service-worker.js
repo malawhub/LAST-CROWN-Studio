@@ -1,5 +1,5 @@
-const CACHE_NAME='last-crown-studio-shell-v2';
-const APP_SHELL=['./index.html','./manifest.webmanifest','./termux-webm-to-mp4.sh'];
+const CACHE_NAME='last-crown-studio-shell-v4';
+const APP_SHELL=['./index.html','./manifest.webmanifest','./termux-webm-to-mp4.sh','./video-studio/dola-video-studio.css','./video-studio/dola-video-studio.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(

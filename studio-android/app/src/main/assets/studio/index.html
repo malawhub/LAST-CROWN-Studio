@@ -156,6 +156,7 @@ body.beginner-mode.workspace-open #quickStart h2{font-size:15px}
 }
 
 </style>
+<link rel="stylesheet" href="./video-studio/dola-video-studio.css">
 </head>
 <body>
 <header><div><div class="brand">LAST <span>CROWN</span> STUDIO</div><div class="tag">STORY-TO-SCREEN WORKSPACE</div></div><div class="tag">FOUNDATION BUILD · v0.1</div></header>
@@ -171,9 +172,44 @@ body.beginner-mode.workspace-open #quickStart h2{font-size:15px}
 <button type="button" class="home-tile" data-open-workspace="audioStudio" data-focus-element="voiceProfileTitle"><span class="home-icon">🎙</span><strong>4. Voices & sounds</strong><small>Record dialogue, narration and sound effects.</small></button>
 <button type="button" class="home-tile" data-open-workspace="movieTheatre"><span class="home-icon">▶</span><strong>5. Watch my movie</strong><small>Preview and organise your finished clips.</small></button>
 </div>
+<button type="button" class="home-tile" data-open-workspace="dolaVideoStudio"><span class="home-icon">🎞</span><strong>6. AI Video Studio</strong><small>Create cinematic shots with Dola, then assemble and render your film.</small></button>
 <div class="actions"><button type="button" id="returnHome" class="secondary" hidden>← Studio home</button><button type="button" id="advancedModeToggle" class="secondary">Open all production tools</button></div>
 </section>
 <section class="panel" aria-label="No-credit commitment"><h2>NO-CREDIT WORKFLOW</h2><p class="muted">This studio's built-in tools work locally in your browser. No AI credits, subscriptions or generation API keys are required. Prompt builders organise your production instructions; they do not generate images or video. Media creation and editing will prioritise offline, free software.</p></section>
+<section class="panel wide" id="dolaVideoStudio">
+<h2>AI Video Studio · Dola-assisted production</h2>
+<p class="muted">Build a film from generated shots. Prepare prompts here, generate images or video in Dola, import the results and assemble a silent preview or WebM cut locally. Your Dola account remains separate; this studio never asks for your Dola password or private session token.</p>
+<div class="dola-grid">
+<div class="dola-card">
+<h3>1. Film and shot plan</h3>
+<div class="field"><label for="dolaVideoTitle">Film title</label><input id="dolaVideoTitle" maxlength="100" value="My first film"></div>
+<div class="dola-scene-fields">
+<div class="field"><label for="dolaVideoStyle">Visual style</label><select id="dolaVideoStyle"><option>Anime-inspired cinematic</option><option>Photorealistic cinema</option><option>Stylised 3D animation</option><option>2D animation</option><option>Graphic novel motion</option></select></div>
+<div class="field"><label for="dolaVideoRatio">Aspect ratio</label><select id="dolaVideoRatio"><option value="16:9">16:9 · Landscape</option><option value="9:16">9:16 · Portrait</option></select></div><div class="field"><label for="dolaOutputType">Dola output</label><select id="dolaOutputType"><option value="video">Video clip</option><option value="image">Image keyframe</option></select></div>
+</div>
+<div class="actions"><button type="button" id="dolaAddScene">＋ Add scene</button><button type="button" class="secondary" id="dolaVideoBackup">Export storyboard</button><button type="button" class="secondary" id="dolaVideoRestore">Import storyboard</button><input id="dolaVideoBackupFile" type="file" accept="application/json" hidden></div>
+<div class="muted" id="dolaSceneCount">1 scene</div><div id="dolaVideoScenes" class="dola-scenes"></div>
+</div>
+<div class="dola-card">
+<h3>2. Generate with Dola</h3>
+<p class="dola-note">Prepare a prompt for one shot at a time. Copy it, open Dola, choose its image or video creation feature, generate the shot and download the result. Repeat for each scene to maintain editing control.</p>
+<div class="actions"><button type="button" id="dolaPreparePrompt">Prepare Dola prompts</button><button type="button" class="secondary" id="dolaCopyPrompt">Copy prompt</button></div>
+<div class="field"><label for="dolaVideoPrompt">Prompt for Dola</label><textarea id="dolaVideoPrompt" class="dola-prompt" placeholder="Your scene-by-scene Dola prompts will appear here."></textarea></div>
+<p class="dola-note"><a class="dola-link" href="https://play.google.com/store/apps/details?id=com.larus.wolf" target="_blank" rel="noopener">Open Dola: Smart AI Assistant on Google Play</a>. This is a manual hand-off, not a direct API connection.</p>
+<h3>3. Import generated media</h3>
+<p class="dola-note">Import downloaded images or video clips. Media is kept in this device's browser storage. Large video files may exceed available phone storage.</p>
+<div class="actions"><button type="button" id="dolaImportFiles">＋ Import images / video</button><button type="button" class="secondary" id="dolaClearAssets">Clear imported media</button><input id="dolaFileInput" type="file" accept="image/*,video/*" multiple hidden></div>
+<div id="dolaVideoAssets" class="dola-assets"><div class="empty">No media imported yet.</div></div>
+</div>
+<div class="dola-card">
+<h3>4. Preview and render</h3>
+<div class="dola-stage"><canvas id="dolaVideoCanvas" width="1280" height="720" aria-label="Video preview canvas"></canvas></div>
+<div class="actions"><button type="button" id="dolaPreviewBtn">▶ Preview storyboard</button><button type="button" id="dolaExportBtn">Export silent WebM</button></div>
+<p class="dola-note">The local renderer combines attached images and video clips with captions and subtle camera movement. Export is silent WebM; add dialogue, music and effects in the existing Voices & Sounds workspace. MP4 conversion can use the included Termux helper where supported.</p>
+<div id="dolaVideoStatus" class="dola-status" role="status" aria-live="polite">Opening local media storage…</div>
+</div>
+</div>
+</section>
 <div class="grid">
 <section class="panel focusable-workspace" id="createProjectPanel"><h2>Create a movie</h2><p class="muted">Start with just a title and a short description. You can change the other settings later.</p>
 <form id="projectForm">
@@ -1055,4 +1091,5 @@ $('vpProjectFile').onchange=async e=>{const f=e.target.files[0];if(f)try{await r
 addActor();addActor();refresh();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
 });})();
 </script>
+<script src="./video-studio/dola-video-studio.js" defer></script>
 </body></html>
